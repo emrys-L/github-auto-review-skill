@@ -1,0 +1,45 @@
+name: github-auto-review
+version: 1.0.0
+description: GitHub + Claude + Opencode 自动审查系统
+author: Emrys Liang
+
+commands:
+  - name: start-poll
+    description: 启动 Issue 轮询
+    script: scripts/poll-issues.sh
+    
+  - name: stop-poll
+    description: 停止轮询
+    script: pkill -f poll-issues.sh
+    
+  - name: review
+    description: 手动触发审查
+    script: scripts/review-ai-dev.sh
+    
+  - name: fix-issue
+    description: 自动修复 Issue
+    handler: fix_issue
+
+config:
+  - key: repos
+    description: 仓库 - 分支映射
+    type: yaml
+    file: config/repos.yaml
+    
+  - key: labels
+    description: GitHub 标签配置
+    type: yaml
+    file: config/labels.yaml
+
+dependencies:
+  - gh
+  - opencode
+  - jq
+  - timeout
+
+env:
+  GITHUB_REPO: emrys-L/ColdWar-Email-Analysis
+  REVIEW_BRANCH: ai-dev
+  REVIEW_LABEL: auto-review
+  PASS_LABEL: review-passed
+  LOG_DIR: /tmp/github-review

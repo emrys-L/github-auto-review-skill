@@ -1,0 +1,22 @@
+# GitHub 标签配置
+
+labels:
+  auto-review:
+    color: FF0000
+    description: "自动审查发现的问题"
+    
+  review-passed:
+    color: 00FF00
+    description: "审查通过，可以合并"
+    
+  fixed:
+    color: 0E8A16
+    description: "问题已修复"
+    
+  needs-attention:
+    color: FFFF00
+    description: "需要人工介入"
+    
+  timeout:
+    color: FF9900
+    description: "修复超时"

@@ -1,0 +1,36 @@
+# 仓库配置
+# 每个仓库的轮询参数和分支映射
+
+repos:
+  - name: coldwar-test
+    owner: emrys-L
+    repo: coldwar-test
+    branch: test-webhook
+    poll_interval: 30
+    fix_timeout: 120
+    max_retry: 3
+    labels:
+      review: auto-review
+      passed: review-passed
+      fixed: fixed
+    
+  - name: ColdWar-Email-Analysis
+    owner: emrys-L
+    repo: ColdWar-Email-Analysis
+    branch: ai-dev
+    poll_interval: 180
+    fix_timeout: 120
+    max_retry: 3
+    labels:
+      review: auto-review
+      passed: review-passed
+      fixed: fixed
+
+defaults:
+  poll_interval: 60
+  fix_timeout: 120
+  max_retry: 3
+  labels:
+    review: auto-review
+    passed: review-passed
+    fixed: fixed
