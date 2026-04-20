@@ -1,6 +1,11 @@
 #!/bin/bash
 set -euo pipefail
 
+# ⚠️ 关键约束：
+# 1. 必须在 ai-dev 分支运行审查
+# 2. 审查通过后禁止自动合并到 main
+# 3. 合并到 main 必须人工确认
+
 # 参数解析
 BASE_COMMIT_INPUT=""
 ISSUE_NUMBER=""
@@ -267,10 +272,22 @@ PASSED=$(echo "$REVIEW_JSON" | jq -r '.passed' 2>/dev/null)
 
 if [[ "$PASSED" == "true" ]]; then
     log "✅ 审查通过，创建 review-passed Issue"
+    log "⚠️ 注意：审查通过，但禁止自动合并到 main"
+    log "⚠️ 必须人工确认后，才能合并到 main"
     
     ISSUE_URL=$(gh issue create \
         --title "✅ 审查通过 - $(date +%Y-%m-%d)" \
-        --body "$REVIEW_OUTPUT" \
+        --body "$REVIEW_OUTPUT
+
+---
+
+⚠️ **重要提示**：
+- 代码已审查通过，但**未自动合并到 main**
+- 请人工确认后，手动执行合并：
+  \`\`\`bash
+  git checkout main && git merge ai-dev && git push origin ai-dev main
+  \`\`\`
+" \
         --label "review-passed" \
         --repo "$REPO" 2>&1 || echo "创建 Issue 失败")
     

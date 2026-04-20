@@ -4,6 +4,11 @@
 # 仓库：emrys-L/ColdWar-Email-Analysis
 # 分支：ai-dev
 # 用法：./poll-issues.sh [轮询间隔秒数] [最大轮询次数]
+#
+# ⚠️ 关键约束：
+# 1. 所有开发和审查必须在 ai-dev 分支
+# 2. 合并到 main 前必须人工确认
+# 3. 禁止自动推送到远程分支
 
 set -eo pipefail
 

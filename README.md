@@ -133,21 +133,63 @@ pkill -f poll-issues.sh
 ## 工作流
 
 ```
-1. 开发者在分支开发
+1. 开发者在 ai-dev 分支开发
    ↓
-2. 提交代码（本地）
+2. 提交代码（本地，不推送）
    ↓
-3. 运行审查：./scripts/review-ai-dev.sh <ISSUE_NUM>
+3. 🛑 停止！询问用户是否运行审查
    ↓
-4. Claude 审查 → 创建 Issue
+4. 用户确认 → 运行审查：./scripts/review-ai-dev.sh <ISSUE_NUM>
    ↓
-5. poll-issues.sh 发现 Issue
+5. Claude 审查 → 创建 Issue
    ↓
-6. opencode 自动修复 → 提交
+6. poll-issues.sh 发现 Issue
    ↓
-7. 返回步骤 3，直到审查通过
+7. opencode 自动修复 → 提交到 ai-dev（本地，不推送）
    ↓
-8. 审查通过 → 合并到 main
+8. 返回步骤 3，直到审查通过
+   ↓
+9. 🛑 停止！询问用户是否合并到 main
+   ↓
+10. 用户明确确认 → git push origin ai-dev main
+```
+
+## ⚠️ 关键约束
+
+### 1. 必须在 ai-dev 分支开发和审查
+
+- ✅ 所有开发必须在 `ai-dev` 分支
+- ✅ 审查脚本只检查 `ai-dev` 分支
+- ❌ 禁止在 `main` 分支直接开发
+- ❌ 禁止在审查通过前推送到远程
+
+### 2. 合并到 main 必须人工同意
+
+- ✅ 审查通过后**必须暂停**
+- ✅ **必须询问用户**："审查通过，是否合并到 main 并推送到远程？"
+- ✅ **用户明确回复"是"或"合并"后**，才能执行合并
+- ❌ **禁止自动合并**，即使审查通过
+
+### 正确流程
+
+```bash
+# 1. 在 ai-dev 分支开发
+git checkout ai-dev
+
+# 2. 提交代码（本地）
+git add . && git commit -m "feat: 新功能 #42"
+
+# 3. 🛑 停止！询问用户
+echo "代码已提交到 ai-dev（本地），是否运行 claude-review？"
+
+# 4. 用户确认后运行审查
+./scripts/review-ai-dev.sh 42
+
+# 5. 审查通过后 🛑 停止！询问用户
+echo "审查通过，是否合并到 main 并推送到远程？"
+
+# 6. 用户明确确认后合并
+git checkout main && git merge ai-dev && git push origin ai-dev main
 ```
 
 ## 目录结构
